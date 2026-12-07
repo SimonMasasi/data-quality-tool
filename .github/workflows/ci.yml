@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (engine, server, contracts)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: dq
+          POSTGRES_PASSWORD: dq
+          POSTGRES_DB: dq_server
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dq -d dq_server" --health-interval 5s --health-retries 10
+    env:
+      DQ_SERVER_DATABASE_URL: postgresql+asyncpg://dq:dq@localhost:5433/dq_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-packages --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy engine/src server/src packages/contracts/src
+      - run: uv run --package dq-engine pytest engine
+      - run: uv run --package dq-server pytest server
+      - name: Migrations apply and match the models
+        working-directory: server
+        run: |
+          uv run alembic upgrade head
+          uv run alembic check
+      - name: Generated TS types are up to date
+        run: |
+          corepack enable
+          pnpm -C desktop install --frozen-lockfile
+          ./scripts/gen-types.sh
+          git diff --exit-code desktop/src/api/generated
+
+  desktop-web:
+    name: Desktop UI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  desktop-shell:
+    name: Desktop shell (Rust)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Frontend dist (tauri::generate_context! embeds it)
+        working-directory: desktop
+        run: corepack enable && pnpm install --frozen-lockfile && pnpm build
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+
+  # Bundling the engine with PyInstaller and building installers is added
+  # later (deferred from Phase 0): a macOS/Windows matrix that runs
+  # scripts/build-engine.sh, `dq-engine --self-check` on the bundled binary,
+  # and `pnpm tauri build --config src-tauri/tauri.bundle.conf.json`.

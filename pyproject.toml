@@ -1,0 +1,45 @@
+[project]
+name = "data-quality-tool"
+version = "0.1.0"
+description = "Workspace root for the Intelligent Data Quality tool (engine, server, contracts)"
+requires-python = ">=3.13,<3.14"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["engine", "server", "packages/contracts"]
+
+[tool.uv.sources]
+dq-contracts = { workspace = true }
+dq-engine = { workspace = true }
+dq-server = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "httpx>=0.28",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ASYNC", "E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["engine", "server", "dq_contracts"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/alembic/versions/*.py" = ["F401"]

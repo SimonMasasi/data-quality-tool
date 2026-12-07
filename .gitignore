@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# PyInstaller output
+engine/build/
+engine/dist/
+
+# Node / frontend
+node_modules/
+desktop/dist/
+portal/dist/
+*.tsbuildinfo
+
+# Rust / Tauri
+desktop/src-tauri/target/
+desktop/src-tauri/gen/schemas/
+
+# Env & local data
+.env
+.env.*
+!.env.example
+*.db
+*.duckdb
+var/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

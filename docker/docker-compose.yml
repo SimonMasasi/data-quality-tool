@@ -1,0 +1,67 @@
+# Local infrastructure.
+#
+#   docker compose -f docker/docker-compose.yml up -d                      # central server DB only
+#   docker compose -f docker/docker-compose.yml --profile sources up -d    # + PG/MySQL/Oracle source DBs to analyse
+#
+# Source DBs are what the engine profiles in tests; they get seeded with
+# deliberately dirty data in Phase 2 (scripts/seed-dirty-data.py).
+name: dq
+
+services:
+  server-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: dq
+      POSTGRES_PASSWORD: dq
+      POSTGRES_DB: dq_server
+    ports: ["5433:5432"]
+    volumes: [server-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dq -d dq_server"]
+      interval: 5s
+      retries: 10
+
+  source-postgres:
+    profiles: [sources]
+    image: postgres:17
+    environment:
+      POSTGRES_USER: source
+      POSTGRES_PASSWORD: source
+      POSTGRES_DB: sales
+    ports: ["5440:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U source -d sales"]
+      interval: 5s
+      retries: 10
+
+  source-mysql:
+    profiles: [sources]
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sales
+      MYSQL_USER: source
+      MYSQL_PASSWORD: source
+    ports: ["3307:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      retries: 20
+
+  # Oracle Database Free (23ai). First start takes a few minutes (database creation).
+  # Connect: host localhost, port 1521, service FREEPDB1, user source/source.
+  source-oracle:
+    profiles: [sources]
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: source
+      APP_USER_PASSWORD: source
+    ports: ["1521:1521"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      retries: 30
+
+volumes:
+  server-db:
