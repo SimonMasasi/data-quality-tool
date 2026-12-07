@@ -1,11 +1,79 @@
 @import "tailwindcss";
 
+/* Dark mode follows the `dark` class on <html>, set from the user's choice (src/lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-brand-50: oklch(0.97 0.02 250);
+  --color-brand-300: oklch(0.8 0.09 250);
   --color-brand-500: oklch(0.55 0.15 250);
   --color-brand-600: oklch(0.48 0.15 250);
   --color-brand-700: oklch(0.42 0.14 250);
+}
+
+/*
+ * Semantic colours. Use these rather than raw slate shades so one class works
+ * in both themes: `bg-surface text-fg border-line`. Tinted states (alerts,
+ * badges, status icons) keep their palette colours with `dark:` variants.
+ */
+:root {
+  color-scheme: light;
+  --canvas: var(--color-slate-50); /* app background */
+  --surface: var(--color-white); /* cards, sidebar, dialogs, inputs */
+  --subtle: var(--color-slate-50); /* hover rows, inset panels */
+  --muted: var(--color-slate-100); /* neutral fills, ghost hover */
+  --strong: var(--color-slate-200); /* hover on an inset panel */
+  --line-faint: var(--color-slate-100);
+  --line: var(--color-slate-200);
+  --line-strong: var(--color-slate-300); /* input and secondary-button borders */
+  --fg: var(--color-slate-900);
+  --fg-secondary: var(--color-slate-700);
+  --fg-muted: var(--color-slate-600);
+  --fg-subtle: var(--color-slate-500);
+  --fg-faint: var(--color-slate-400);
+  --fg-disabled: var(--color-slate-300);
+  --accent: var(--color-brand-700); /* selected item text */
+  --accent-soft: var(--color-brand-50); /* selected item fill */
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: var(--color-slate-950);
+  --surface: var(--color-slate-900);
+  --subtle: var(--color-slate-800);
+  --muted: var(--color-slate-800);
+  --strong: var(--color-slate-700);
+  --line-faint: var(--color-slate-800);
+  --line: var(--color-slate-800);
+  --line-strong: var(--color-slate-700);
+  --fg: var(--color-slate-100);
+  --fg-secondary: var(--color-slate-300);
+  --fg-muted: var(--color-slate-400);
+  --fg-subtle: var(--color-slate-400);
+  --fg-faint: var(--color-slate-500);
+  --fg-disabled: var(--color-slate-600);
+  --accent: var(--color-brand-300);
+  --accent-soft: color-mix(in oklab, var(--color-brand-500) 20%, transparent);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-muted: var(--muted);
+  --color-strong: var(--strong);
+  --color-line-faint: var(--line-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+  --color-fg-disabled: var(--fg-disabled);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 }
 
 html,
@@ -15,5 +83,5 @@ body,
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-canvas text-fg antialiased;
 }

@@ -39,14 +39,14 @@ export function LoginPage({ state }: { state: AuthState }) {
 
   const error = login.error;
   return (
-    <div className="flex min-h-full items-center justify-center bg-slate-50 p-6">
+    <div className="flex min-h-full items-center justify-center bg-canvas p-6">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
           <h1 className="text-xl font-semibold tracking-tight">Data Quality Tool</h1>
-          <p className="mt-1 text-sm text-slate-500">Sign in with your institution account</p>
+          <p className="mt-1 text-sm text-fg-subtle">Sign in with your institution account</p>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm" noValidate>
+        <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-line bg-surface p-6 shadow-sm" noValidate>
           {state.notice && !error && <Alert tone="warning">{state.notice}</Alert>}
           {error && <LoginError error={error} />}
 
@@ -66,19 +66,19 @@ export function LoginPage({ state }: { state: AuthState }) {
           </Button>
 
           {state.knownUsers.length > 0 && (
-            <div className="border-t border-slate-100 pt-3">
-              <p className="mb-1.5 text-xs font-medium text-slate-500">Accounts on this device</p>
+            <div className="border-t border-line-faint pt-3">
+              <p className="mb-1.5 text-xs font-medium text-fg-subtle">Accounts on this device</p>
               <ul className="space-y-1">
                 {state.knownUsers.map((u) => (
                   <li key={u.email}>
                     <button
                       type="button"
                       onClick={() => form.setValue("email", u.email)}
-                      className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-slate-50"
+                      className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-subtle"
                     >
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{u.fullName}</span>
-                        <span className="block truncate text-xs text-slate-500">{u.institutionName}</span>
+                        <span className="block truncate text-xs text-fg-subtle">{u.institutionName}</span>
                       </span>
                       {u.offlineAvailable ? (
                         <Badge tone="success">Offline ready</Badge>
@@ -132,17 +132,17 @@ function ServerSetting({ current, deviceId }: { current: string; deviceId: strin
 
   if (!editing) {
     return (
-      <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
+      <div className="mt-4 flex items-center justify-center gap-2 text-xs text-fg-subtle">
         <Server className="size-3.5" />
         <span className="truncate">{current}</span>
-        <button type="button" className="text-brand-600 hover:underline" onClick={() => setEditing(true)}>
+        <button type="button" className="text-brand-600 dark:text-brand-300 hover:underline" onClick={() => setEditing(true)}>
           Change
         </button>
       </div>
     );
   }
   return (
-    <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3">
+    <div className="mt-4 rounded-lg border border-line bg-surface p-3">
       <Field label="Server address" hint={`Device ID ${deviceId.slice(0, 8)}…`}>
         <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder="https://dq.example.org" />
       </Field>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { NavLink, Outlet } from "react-router";
 
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { Alert, Badge } from "@/components/ui/Feedback";
 import { useLogout, useSession } from "@/hooks/useAuth";
@@ -35,10 +36,10 @@ export function AppLayout() {
   const session = useSession();
   return (
     <div className="flex h-full">
-      <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
+      <aside className="flex w-60 shrink-0 flex-col border-r border-line bg-surface">
         <div className="px-5 py-5">
-          <p className="text-sm font-semibold tracking-tight text-brand-700">Data Quality Tool</p>
-          <p className="mt-0.5 truncate text-xs text-slate-500">{session.user.institutionName}</p>
+          <p className="text-sm font-semibold tracking-tight text-accent">Data Quality Tool</p>
+          <p className="mt-0.5 truncate text-xs text-fg-subtle">{session.user.institutionName}</p>
         </div>
         <nav className="flex flex-col gap-0.5 px-3">
           {NAV.map(({ label, to, icon: Icon }) =>
@@ -50,7 +51,7 @@ export function AppLayout() {
                 className={({ isActive }) =>
                   cn(
                     "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm",
-                    isActive ? "bg-brand-50 font-medium text-brand-700" : "text-slate-600 hover:bg-slate-50",
+                    isActive ? "bg-accent-soft font-medium text-accent" : "text-fg-muted hover:bg-subtle",
                   )
                 }
               >
@@ -62,7 +63,7 @@ export function AppLayout() {
                 key={label}
                 aria-disabled
                 title="Coming in a later phase"
-                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-slate-400"
+                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-fg-faint"
               >
                 <Icon className="size-4" />
                 {label}
@@ -70,7 +71,11 @@ export function AppLayout() {
             ),
           )}
         </nav>
-        <div className="mt-auto space-y-3 border-t border-slate-200 p-3">
+        <div className="mt-auto space-y-3 border-t border-line p-3">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs text-fg-subtle">Theme</span>
+            <ThemeToggle />
+          </div>
           <SyncIndicator />
           <UserCard />
         </div>
@@ -111,13 +116,13 @@ function SyncIndicator() {
   if (!data) return null;
   const offline = data.serverReachable === false;
   return (
-    <div className="flex items-center justify-between gap-2 rounded-md bg-slate-50 px-2.5 py-2 text-xs">
+    <div className="flex items-center justify-between gap-2 rounded-md bg-subtle px-2.5 py-2 text-xs">
       <div className="min-w-0">
-        <p className="flex items-center gap-1.5 font-medium text-slate-700">
-          {offline && <CloudOff className="size-3.5 text-amber-600" />}
+        <p className="flex items-center gap-1.5 font-medium text-fg-secondary">
+          {offline && <CloudOff className="size-3.5 text-amber-600 dark:text-amber-400" />}
           {data.pending === 0 ? "All activity synced" : `${data.pending} event${data.pending === 1 ? "" : "s"} to sync`}
         </p>
-        <p className="truncate text-slate-500" title={data.lastError ?? undefined}>
+        <p className="truncate text-fg-subtle" title={data.lastError ?? undefined}>
           {data.lastError ? data.lastError : `Last sync ${fromNow(data.lastSyncedAt)}`}
         </p>
       </div>
@@ -127,7 +132,7 @@ function SyncIndicator() {
         title="Sync now"
         onClick={() => syncNow.mutate()}
         disabled={syncNow.isPending}
-        className="rounded p-1 text-slate-500 hover:bg-slate-200 disabled:opacity-50"
+        className="rounded p-1 text-fg-subtle hover:bg-strong disabled:opacity-50"
       >
         <RefreshCw className={cn("size-3.5", syncNow.isPending && "animate-spin")} />
       </button>

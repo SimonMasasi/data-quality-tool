@@ -13,19 +13,19 @@ export function DashboardPage() {
   return (
     <div className="max-w-4xl">
       <h1 className="text-2xl font-semibold tracking-tight">Welcome, {session.user.fullName.split(" ")[0]}</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <p className="mt-1 text-sm text-fg-muted">
         Connect a database, pick the tables and columns to check, and run an analysis.
       </p>
 
       <Link
         to="/connections"
-        className="mt-6 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-brand-500"
+        className="mt-6 flex items-center justify-between rounded-xl border border-line bg-surface p-5 shadow-sm hover:border-brand-500"
       >
         <div className="flex items-center gap-3">
-          <Database className="size-5 text-brand-600" />
+          <Database className="size-5 text-brand-600 dark:text-brand-300" />
           <div>
             <p className="font-medium">Connections</p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-fg-subtle">
               {connections.isPending
                 ? "Loading…"
                 : count === 0
@@ -34,10 +34,10 @@ export function DashboardPage() {
             </p>
           </div>
         </div>
-        <ArrowRight className="size-4 text-slate-400" />
+        <ArrowRight className="size-4 text-fg-faint" />
       </Link>
 
-      <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">System</h2>
+      <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-fg-subtle">System</h2>
       <div className="mt-2">
         <EngineStatusCard />
       </div>

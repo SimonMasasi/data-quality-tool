@@ -36,19 +36,19 @@ function ReadyPanel({ engine }: { engine: EngineReady }) {
       title="Engine connected"
       detail={`Engine v${engine.version} · pid ${engine.pid}`}
     >
-      {info.isPending && <p className="text-sm text-slate-500">Checking data libraries…</p>}
-      {info.error && <p className="text-sm text-red-700">Self-check failed: {String(info.error)}</p>}
+      {info.isPending && <p className="text-sm text-fg-subtle">Checking data libraries…</p>}
+      {info.error && <p className="text-sm text-red-700 dark:text-red-400">Self-check failed: {String(info.error)}</p>}
       {libraries.length > 0 && (
         <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-3">
           {libraries.map((lib) => (
             <li key={lib.name} className="flex items-center gap-2" title={lib.error ?? undefined}>
               {lib.ok ? (
-                <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-label="ok" />
+                <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label="ok" />
               ) : (
-                <XCircle className="size-4 shrink-0 text-red-600" aria-label="failed" />
+                <XCircle className="size-4 shrink-0 text-red-600 dark:text-red-400" aria-label="failed" />
               )}
               <span className="font-medium">{lib.name}</span>
-              <span className="truncate text-slate-500">{lib.version}</span>
+              <span className="truncate text-fg-subtle">{lib.version}</span>
             </li>
           ))}
         </ul>
@@ -75,9 +75,9 @@ function RestartButton() {
 }
 
 const TONES = {
-  ok: { ring: "border-emerald-200", icon: <CheckCircle2 className="size-5 text-emerald-600" /> },
-  pending: { ring: "border-slate-200", icon: <Loader2 className="size-5 animate-spin text-brand-500" /> },
-  error: { ring: "border-red-200", icon: <XCircle className="size-5 text-red-600" /> },
+  ok: { ring: "border-emerald-200 dark:border-emerald-900/60", icon: <CheckCircle2 className="size-5 text-emerald-600 dark:text-emerald-400" /> },
+  pending: { ring: "border-line", icon: <Loader2 className="size-5 animate-spin text-brand-500" /> },
+  error: { ring: "border-red-200 dark:border-red-900/60", icon: <XCircle className="size-5 text-red-600 dark:text-red-400" /> },
 } as const;
 
 function Panel({
@@ -94,12 +94,12 @@ function Panel({
   children?: React.ReactNode;
 }) {
   return (
-    <section className={cn("rounded-xl border bg-white p-5 shadow-sm", TONES[tone].ring)} role="status">
+    <section className={cn("rounded-xl border bg-surface p-5 shadow-sm", TONES[tone].ring)} role="status">
       <div className="flex items-start gap-3">
         {TONES[tone].icon}
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold">{title}</h2>
-          {detail && <p className="mt-0.5 break-words text-sm text-slate-600">{detail}</p>}
+          {detail && <p className="mt-0.5 break-words text-sm text-fg-muted">{detail}</p>}
         </div>
         {action}
       </div>

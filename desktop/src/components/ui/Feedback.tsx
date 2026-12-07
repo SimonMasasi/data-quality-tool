@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const ALERT_TONES: Record<string, { box: string; icon: LucideIcon }> = {
-  info: { box: "border-sky-200 bg-sky-50 text-sky-900", icon: Info },
-  success: { box: "border-emerald-200 bg-emerald-50 text-emerald-900", icon: CheckCircle2 },
-  warning: { box: "border-amber-200 bg-amber-50 text-amber-900", icon: AlertTriangle },
-  error: { box: "border-red-200 bg-red-50 text-red-900", icon: XCircle },
+  info: { box: "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-200", icon: Info },
+  success: { box: "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200", icon: CheckCircle2 },
+  warning: { box: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200", icon: AlertTriangle },
+  error: { box: "border-red-200 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200", icon: XCircle },
 };
 
 export function Alert({
@@ -34,11 +34,11 @@ export function Alert({
 }
 
 const BADGE_TONES = {
-  neutral: "bg-slate-100 text-slate-700",
-  brand: "bg-brand-50 text-brand-700",
-  success: "bg-emerald-50 text-emerald-700",
-  warning: "bg-amber-50 text-amber-800",
-  danger: "bg-red-50 text-red-700",
+  neutral: "bg-muted text-fg-secondary",
+  brand: "bg-accent-soft text-accent",
+  success: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+  warning: "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+  danger: "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300",
 } as const;
 
 export function Badge({ tone = "neutral", children }: { tone?: keyof typeof BADGE_TONES; children: ReactNode }) {
@@ -51,7 +51,7 @@ export function Badge({ tone = "neutral", children }: { tone?: keyof typeof BADG
 
 export function Spinner({ label, className }: { label?: string; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2 text-sm text-slate-500", className)}>
+    <div className={cn("flex items-center gap-2 text-sm text-fg-subtle", className)}>
       <Loader2 className="size-4 animate-spin" />
       {label}
     </div>
@@ -70,10 +70,10 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-      <Icon className="size-8 text-slate-400" />
-      <p className="mt-3 font-medium text-slate-800">{title}</p>
-      {children && <div className="mt-1 max-w-md text-sm text-slate-500">{children}</div>}
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-surface px-6 py-12 text-center">
+      <Icon className="size-8 text-fg-faint" />
+      <p className="mt-3 font-medium text-fg">{title}</p>
+      {children && <div className="mt-1 max-w-md text-sm text-fg-subtle">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );

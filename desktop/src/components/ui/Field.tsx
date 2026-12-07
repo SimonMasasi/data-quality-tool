@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/cn";
 
 const control =
-  "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-50";
+  "block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm shadow-xs placeholder:text-fg-faint focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-subtle";
 
 /**
  * A labelled form control. The label names the control; hint and error text are
@@ -42,12 +42,12 @@ export function Field({
     : children;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-fg-secondary">
         {label}
       </label>
       {control}
       {description && (
-        <span id={descriptionId} className={cn("mt-1 block text-xs", error ? "text-red-600" : "text-slate-500")}>
+        <span id={descriptionId} className={cn("mt-1 block text-xs", error ? "text-red-600 dark:text-red-400" : "text-fg-subtle")}>
           {description}
         </span>
       )}

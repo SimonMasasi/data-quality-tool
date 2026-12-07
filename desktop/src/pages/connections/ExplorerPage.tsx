@@ -29,7 +29,7 @@ export function ExplorerPage() {
   return (
     <div className="flex h-full flex-col">
       <div className="mb-4">
-        <Link to="/connections" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800">
+        <Link to="/connections" className="inline-flex items-center gap-1 text-sm text-fg-subtle hover:text-fg">
           <ChevronLeft className="size-4" /> Connections
         </Link>
         <div className="mt-1 flex items-center gap-2">
@@ -43,7 +43,7 @@ export function ExplorerPage() {
           {schemas.error.message}
         </Alert>
       ) : (
-        <div className="grid min-h-0 flex-1 grid-cols-[13rem_18rem_1fr] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="grid min-h-0 flex-1 grid-cols-[13rem_18rem_1fr] overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
           <Pane title="Schemas">
             {schemas.isPending ? (
               <Spinner className="p-3" />
@@ -56,7 +56,7 @@ export function ExplorerPage() {
                       onClick={() => (setSchema(s), setTable(null))}
                       className={cn(
                         "w-full truncate rounded-md px-2.5 py-1.5 text-left text-sm",
-                        s === schema ? "bg-brand-50 font-medium text-brand-700" : "hover:bg-slate-50",
+                        s === schema ? "bg-accent-soft font-medium text-accent" : "hover:bg-subtle",
                       )}
                     >
                       {s}
@@ -76,8 +76,8 @@ export function ExplorerPage() {
 
 function Pane({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("flex min-h-0 flex-col border-r border-slate-200 last:border-r-0", className)}>
-      <h2 className="border-b border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <section className={cn("flex min-h-0 flex-col border-r border-line last:border-r-0", className)}>
+      <h2 className="border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
         {title}
       </h2>
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
@@ -114,13 +114,13 @@ function TablesPane({
   });
 
   return (
-    <section className="flex min-h-0 flex-col border-r border-slate-200">
-      <h2 className="border-b border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <section className="flex min-h-0 flex-col border-r border-line">
+      <h2 className="border-b border-line px-3 py-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
         Tables {tables.data && <span className="font-normal normal-case">({tables.data.length})</span>}
       </h2>
-      <div className="border-b border-slate-200 p-2">
+      <div className="border-b border-line p-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-fg-faint" />
           <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter tables" className="pl-8" />
         </div>
       </div>
@@ -128,7 +128,7 @@ function TablesPane({
         {tables.isPending && schema && <Spinner className="p-3" />}
         {tables.error && <Alert tone="error" className="m-2">{tables.error.message}</Alert>}
         {tables.data && visible.length === 0 && (
-          <p className="p-3 text-sm text-slate-500">{filter ? "No tables match." : "No tables in this schema."}</p>
+          <p className="p-3 text-sm text-fg-subtle">{filter ? "No tables match." : "No tables in this schema."}</p>
         )}
         <div style={{ height: virtual.getTotalSize(), position: "relative" }}>
           {virtual.getVirtualItems().map((row) => {
@@ -169,12 +169,12 @@ function TableRow({
       title={table.comment ?? undefined}
       className={cn(
         "flex h-9 items-center gap-2 px-3 text-left text-sm",
-        active ? "bg-brand-50 font-medium text-brand-700" : "hover:bg-slate-50",
+        active ? "bg-accent-soft font-medium text-accent" : "hover:bg-subtle",
       )}
     >
-      <Icon className="size-4 shrink-0 text-slate-400" />
+      <Icon className="size-4 shrink-0 text-fg-faint" />
       <span className="min-w-0 flex-1 truncate">{table.name}</span>
-      <span className="shrink-0 text-xs text-slate-400">{formatRows(table.estimatedRows)}</span>
+      <span className="shrink-0 text-xs text-fg-faint">{formatRows(table.estimatedRows)}</span>
     </button>
   );
 }
@@ -210,11 +210,11 @@ function ColumnsPane({ connectionId, schema, table }: { connectionId: string; sc
 
   return (
     <section className="flex min-h-0 flex-col">
-      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2">
         <h2 className="truncate text-sm font-semibold">
           {schema}.{table}
         </h2>
-        <label className="flex items-center gap-2 text-xs text-slate-600">
+        <label className="flex items-center gap-2 text-xs text-fg-muted">
           <input
             type="checkbox"
             checked={all}
@@ -225,7 +225,7 @@ function ColumnsPane({ connectionId, schema, table }: { connectionId: string; sc
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-slate-50 text-left text-xs text-slate-500">
+          <thead className="sticky top-0 bg-subtle text-left text-xs text-fg-subtle">
             <tr>
               <th className="w-8 px-4 py-2" />
               <th className="px-2 py-2 font-medium">Column</th>
@@ -236,7 +236,7 @@ function ColumnsPane({ connectionId, schema, table }: { connectionId: string; sc
           </thead>
           <tbody>
             {columns.map((c) => (
-              <tr key={c.name} className="border-t border-slate-100 hover:bg-slate-50" onClick={() => toggle(c.name)}>
+              <tr key={c.name} className="border-t border-line-faint hover:bg-subtle" onClick={() => toggle(c.name)}>
                 <td className="px-4 py-2">
                   <input
                     type="checkbox"
@@ -248,20 +248,20 @@ function ColumnsPane({ connectionId, schema, table }: { connectionId: string; sc
                 </td>
                 <td className="px-2 py-2 font-medium" title={c.comment ?? undefined}>
                   <span className="inline-flex items-center gap-1.5">
-                    {c.primaryKey && <KeyRound className="size-3.5 text-amber-500" aria-label="primary key" />}
+                    {c.primaryKey && <KeyRound className="size-3.5 text-amber-500 dark:text-amber-400" aria-label="primary key" />}
                     {c.name}
                   </span>
                 </td>
-                <td className="px-2 py-2 font-mono text-xs text-slate-600">{c.nativeType}</td>
-                <td className="px-2 py-2 text-slate-600">{c.category}</td>
-                <td className="px-2 py-2 text-slate-600">{c.nullable ? "yes" : "no"}</td>
+                <td className="px-2 py-2 font-mono text-xs text-fg-muted">{c.nativeType}</td>
+                <td className="px-2 py-2 text-fg-muted">{c.category}</td>
+                <td className="px-2 py-2 text-fg-muted">{c.nullable ? "yes" : "no"}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between border-t border-slate-200 px-4 py-2.5">
-        <p className="text-sm text-slate-600">
+      <div className="flex items-center justify-between border-t border-line px-4 py-2.5">
+        <p className="text-sm text-fg-muted">
           {checked.size} of {columns.length} columns selected
         </p>
         <Button

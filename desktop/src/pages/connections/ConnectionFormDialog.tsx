@@ -135,7 +135,7 @@ export function ConnectionFormDialog({
         >
           <Input type="password" autoComplete="new-password" {...form.register("password")} />
         </Field>
-        <p className="col-span-6 text-xs text-slate-500">
+        <p className="col-span-6 text-xs text-fg-subtle">
           The tool only reads from source databases. A read-only account is recommended.
         </p>
         {result && <TestResult result={result} className="col-span-6" />}

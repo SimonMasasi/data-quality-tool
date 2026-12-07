@@ -4,8 +4,11 @@ import { createRoot } from "react-dom/client";
 import { Toaster } from "react-hot-toast";
 
 import App from "@/App";
+import { initTheme } from "@/lib/theme";
 import { isEngineError } from "@/services/engine";
 import "@/index.css";
+
+initTheme();
 
 // Any call that finds the session gone (signed out elsewhere, offline access
 // expired, account revoked) sends the user back to the sign-in screen.
@@ -31,7 +34,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
-      <Toaster position="bottom-right" toastOptions={{ className: "text-sm" }} />
+      <Toaster position="bottom-right" toastOptions={{ className: "text-sm dark:bg-slate-800! dark:text-slate-100!" }} />
     </QueryClientProvider>
   </StrictMode>,
 );

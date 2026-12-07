@@ -16,6 +16,7 @@ Monorepo for the Data Quality Tool. Plan and roadmap: `docs/EXECUTION_PLAN.md`. 
 - Engine stdout is reserved for the `DQ_ENGINE_READY` handshake line; log to stderr/logging only.
 - Desktop: one file per domain in `desktop/src/services/` wrapping engine calls; TanStack Query hooks in `src/hooks/`. Keep the Rust shell thin — domain logic belongs in the engine.
 - Use `corepack pnpm` (not npm/yarn) in `desktop/`.
+- UI colours: use the semantic tokens in `desktop/src/index.css` (`bg-canvas`/`bg-surface`/`bg-subtle`, `text-fg`/`text-fg-muted`…, `border-line`, `text-accent`), never raw `slate-*`, so dark mode keeps working. Tinted states (red/amber/emerald/sky) need a `dark:` variant.
 - Engine errors: raise `engine.core.errors` subclasses (`SignInRequired`, `Forbidden`, `NotFound`, `Unavailable`, …); the UI branches on `code`, so keep codes stable.
 - Every engine route that touches user data calls `ctx.auth.require_session()` (optionally with roles) first.
 - Record significant actions with `ctx.audit.record(action, user_id=..., institution_id=..., ...)`. Actions are dotted verbs (`connection.created`). Never put secrets or raw source values in `details`.
